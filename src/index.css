@@ -1,0 +1,578 @@
+@import "@fontsource-variable/geist/index.css";
+@import "@fontsource-variable/mona-sans/wdth.css";
+@import "tailwindcss";
+
+@theme {
+  --color-daylight: #f5f0e8;
+  --color-ink: #161514;
+  --color-darkroom: #000000;
+  --font-sans: 'Geist Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Mona Sans Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root {
+  --sun: 0;
+  --sun-x: calc(var(--sun) * -4.2px);
+  --sun-y: calc(var(--sun) * 4.2px);
+  --ease-locked: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+
+html[data-surface='light'] {
+  color-scheme: light;
+}
+
+html[data-surface='dark'] {
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-darkroom);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: clip;
+}
+
+::selection {
+  background: rgb(22 21 20 / 0.1);
+  color: #161514;
+}
+
+.font-display-locked {
+  font-family: var(--font-display);
+  font-weight: 250;
+  font-stretch: 110%;
+  font-variation-settings: 'wght' 250, 'wdth' 110;
+}
+
+.font-display-steel {
+  font-family: var(--font-display);
+  font-weight: 320;
+  font-stretch: 110%;
+  font-variation-settings: 'wght' 320, 'wdth' 110;
+}
+
+/* Section 6: Daylight wall — three stacked full-bleed layers */
+.keylight {
+  background: radial-gradient(
+    ellipse 68% 66% at 66% 44%,
+    #fdfbf7 0%,
+    #f7f3ec 46%,
+    #efe9df 82%,
+    #e6dfd3 100%
+  );
+}
+
+.shaft {
+  background: linear-gradient(
+    226deg,
+    rgba(255, 253, 249, 0.56) 0%,
+    rgba(252, 248, 241, 0.32) 32%,
+    rgba(238, 232, 222, 0.14) 58%,
+    rgba(214, 206, 194, 0.24) 84%,
+    rgba(196, 187, 174, 0.32) 100%
+  );
+}
+
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' seed='14' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.14 0 0 0 0.90 0 0.14 0 0 0.88 0 0 0.14 0 0.84 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  mix-blend-mode: multiply;
+  opacity: 0.16;
+}
+
+/* Section 6: Darkroom wall layers */
+.darkroom-keylight {
+  background: radial-gradient(
+    ellipse 64% 56% at 50% 48%,
+    rgba(245, 240, 232, 0.065) 0%,
+    rgba(245, 240, 232, 0.02) 44%,
+    transparent 76%
+  );
+}
+
+.darkroom-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='dg' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.22 0 0 0 0.08 0 0.21 0 0 0.075 0 0 0.19 0 0.065 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23dg)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  mix-blend-mode: screen;
+  opacity: 0.06;
+}
+
+.darkroom-vignette {
+  background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.72) 100%);
+}
+
+/* Section 6: Paper sheet (popups) */
+.paper-sheet {
+  background: radial-gradient(
+    ellipse 130% 110% at 78% 12%,
+    #fdfbf7 0%,
+    #f8f5ef 46%,
+    #f2ede5 100%
+  );
+  border: 1px solid rgb(22 21 20 / 0.14);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 2px 6px rgb(32 31 29 / 0.08),
+    0 30px 70px -28px rgb(32 31 29 / 0.5);
+}
+
+/* Section 6: Card & sheet shadows */
+.card-shadow {
+  box-shadow:
+    var(--sun-x) calc(-1px + var(--sun-y)) 10px rgb(74 71 67 / 0.16),
+    calc(var(--sun-x) * 2.5) calc(10px + var(--sun-y) * 2.5) 28px -6px rgb(74 71 67 / 0.3);
+}
+
+.card-shadow-dark {
+  box-shadow:
+    var(--sun-x) calc(-1px + var(--sun-y)) 14px rgb(0 0 0 / 0.55),
+    calc(var(--sun-x) * 2.5) calc(14px + var(--sun-y) * 2.5) 42px -6px rgb(0 0 0 / 0.85);
+}
+
+.card-rim {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 236, 0.34),
+    inset 0 0 0 1px rgba(255, 248, 236, 0.09);
+}
+
+/* Section 5: Exact card radii */
+.project-card-radius {
+  border-radius: 3.4% / 6.05%;
+}
+
+@media (max-width: 599px) {
+  .project-card-radius {
+    border-radius: 5% / 8.9%;
+  }
+}
+
+/* Section 7.1: Satin steel headline (4 stacked layers) */
+.steel-cast {
+  color: transparent;
+  text-shadow:
+    calc(-0.06em + var(--sun-x)) calc(0.1em + var(--sun-y)) 0.05em rgb(74 71 67 / 0.26),
+    calc(-0.01em + var(--sun-x) * 0.3) calc(0.02em + var(--sun-y) * 0.3) 0.01em rgb(32 31 29 / 0.42),
+    calc(-0.1em + var(--sun-x) * 1.6) calc(0.17em + var(--sun-y) * 1.6) 0.14em rgb(74 71 67 / 0.12);
+}
+
+.steel-extrude {
+  color: rgb(14 13 12);
+  text-shadow:
+    0.0018em 0.002em 0 rgb(60 55 50),
+    0.0036em 0.004em 0 rgb(55 50 46),
+    0.0054em 0.006em 0 rgb(51 47 42),
+    0.0072em 0.008em 0 rgb(47 43 39),
+    0.009em 0.01em 0 rgb(44 40 37),
+    0.0108em 0.012em 0 rgb(41 38 34),
+    0.0126em 0.014em 0 rgb(38 35 32),
+    0.0144em 0.016em 0 rgb(36 33 30),
+    0.0162em 0.018em 0 rgb(33 30 28),
+    0.018em 0.02em 0 rgb(31 28 26),
+    0.0198em 0.022em 0 rgb(28 26 24),
+    0.0216em 0.024em 0 rgb(26 24 22),
+    0.0234em 0.026em 0 rgb(24 22 20),
+    0.0252em 0.028em 0 rgb(22 20 18),
+    0.027em 0.03em 0 rgb(20 18 17),
+    0.0288em 0.032em 0 rgb(18 16 15),
+    0.0306em 0.034em 0 rgb(16 15 14),
+    0.0324em 0.036em 0 rgb(14 13 12);
+}
+
+.steel-rim {
+  color: rgb(255 246 232 / 0.5);
+  transform: translate(0.008em, -0.009em);
+  filter: blur(0.15px);
+}
+
+.steel-face {
+  color: #161514;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0015 1.6' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.36 -0.168'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0015 1.6' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.36 -0.168'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(
+      200deg,
+      rgb(255 250 240 / 0.34) 0%,
+      rgb(255 250 240 / 0) 24%,
+      rgb(255 245 230 / 0) 52%,
+      rgb(255 245 230 / 0.16) 60%,
+      rgb(255 245 230 / 0) 70%
+    ),
+    linear-gradient(180deg, #4b4844 0%, #2c2a28 40%, #1a1918 75%, #121110 100%);
+  background-size: 600px 300px, 600px 300px, 100% 100%, 100% 0.82em;
+  background-position: 0 0, 13px 7px, 0 0, 0 0;
+  background-repeat: repeat, repeat, no-repeat, repeat-y;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Section 7.2: Black pill button with moving light ring */
+.btn-rim {
+  padding: 1px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(255, 255, 255, 0.18) 28%,
+    rgba(255, 255, 255, 0.06) 62%,
+    rgba(255, 255, 255, 0.38) 100%
+  );
+  box-shadow:
+    var(--sun-x) calc(4px + var(--sun-y)) 12px rgba(0, 0, 0, 0.22),
+    calc(var(--sun-x) * 0.5) calc(1px + var(--sun-y) * 0.5) 3px rgba(0, 0, 0, 0.16),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-body {
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #1b1c20 0%, #0d0e11 48%, #050507 100%);
+  box-shadow:
+    inset 0 1px 0.75px rgba(255, 255, 255, 0.16),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.05);
+}
+
+.btn-sheen {
+  height: 1px;
+  opacity: 0.55;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.4) 35%,
+    rgba(255, 255, 255, 0.14) 75%,
+    transparent 100%
+  );
+  transition: opacity 200ms var(--ease-locked);
+}
+
+.btn-rim:hover .btn-sheen {
+  opacity: 0.85;
+}
+
+.btn-env-icon {
+  transition: transform 200ms var(--ease-locked);
+}
+
+.btn-rim:hover .btn-env-icon {
+  transform: scale(1.05);
+}
+
+.btn-arrow-icon {
+  transition: transform 200ms var(--ease-locked);
+}
+
+.btn-rim:hover .btn-arrow-icon {
+  transform: translate(1px, 0);
+}
+
+.btn-disc {
+  border-radius: 9999px;
+  background: radial-gradient(circle at 50% 32%, #0b0b0c 0%, #040404 58%, #000 100%);
+  box-shadow:
+    inset 0 calc(var(--u) * 2) calc(var(--u) * 4) rgba(0, 0, 0, 0.95),
+    0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.ring-line {
+  filter: saturate(1.35) brightness(1.55);
+  mask-image: radial-gradient(
+    closest-side,
+    transparent calc(100% - var(--u) * 4.4),
+    #000 calc(100% - var(--u) * 3.6),
+    #000 calc(100% - var(--u) * 0.9),
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    closest-side,
+    transparent calc(100% - var(--u) * 4.4),
+    #000 calc(100% - var(--u) * 3.6),
+    #000 calc(100% - var(--u) * 0.9),
+    transparent 100%
+  );
+}
+
+.ring-spill {
+  opacity: 0.3;
+  mask-image: radial-gradient(
+    closest-side,
+    transparent 62%,
+    rgba(0, 0, 0, 0.55) 86%,
+    #000 calc(100% - var(--u) * 3.6),
+    transparent calc(100% - var(--u) * 3)
+  );
+  -webkit-mask-image: radial-gradient(
+    closest-side,
+    transparent 62%,
+    rgba(0, 0, 0, 0.55) 86%,
+    #000 calc(100% - var(--u) * 3.6),
+    transparent calc(100% - var(--u) * 3)
+  );
+}
+
+.ring-a {
+  background: conic-gradient(
+    from 0deg,
+    #2525aa,
+    #5482b7 15deg,
+    #93c188 30deg,
+    #959c9e 45deg,
+    #c3c6c4 60deg,
+    #c9c5c1 75deg,
+    #adadad 90deg,
+    #564a64 105deg,
+    transparent 120deg,
+    #3e352f 135deg,
+    #787064 150deg,
+    #603d28 165deg,
+    #3b2414 180deg,
+    transparent 195deg,
+    #221b98 210deg,
+    #5c716e 225deg,
+    #aaa867 240deg,
+    #997f53 255deg,
+    #8ca463 270deg,
+    #4664a9 285deg,
+    #211b96 300deg,
+    #09043b 315deg,
+    transparent 330deg,
+    #0d092b 345deg,
+    #2525aa 360deg
+  );
+  animation: cw 6.2s linear infinite, breathe-a 8s ease-in-out infinite;
+}
+
+.ring-b {
+  mix-blend-mode: screen;
+  background: conic-gradient(
+    from 0deg,
+    transparent,
+    #3f1e10 15deg,
+    #4f2615 30deg,
+    #2e1b10 45deg,
+    #331505 60deg,
+    #50311a 75deg,
+    #826e50 90deg,
+    #756a57 105deg,
+    #807864 120deg,
+    #413023 135deg,
+    transparent 158deg,
+    #141262 180deg,
+    #293987 195deg,
+    #2f4397 210deg,
+    #261b6e 225deg,
+    transparent 248deg,
+    #361303 270deg,
+    #56361d 285deg,
+    #915f38 300deg,
+    #956a3b 315deg,
+    #90542d 330deg,
+    #4e2411 345deg,
+    transparent 360deg
+  );
+  animation: ccw 9.6s linear infinite, breathe-b 8s ease-in-out infinite;
+}
+
+.rings-paused .ring-a,
+.rings-paused .ring-b,
+html[data-scrolling='true'] .ring-a,
+html[data-scrolling='true'] .ring-b {
+  animation-play-state: paused !important;
+}
+
+@keyframes cw {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ccw {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes breathe-a {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.12;
+  }
+}
+
+@keyframes breathe-b {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Section 8.4: Ending contact pill body */
+.ending-pill-body {
+  border-radius: 9999px;
+  background:
+    radial-gradient(120% 90% at 30% 0%, rgba(255, 255, 255, 0.035), transparent 60%),
+    linear-gradient(180deg, #121213 0%, #0a0a0a 42%, #060606 100%);
+  box-shadow: inset 0 0 0 1px rgba(214, 214, 220, 0.82);
+}
+
+/* Section 7.3: Links */
+.nav-link-locked {
+  text-decoration: none;
+  transition: opacity 150ms var(--ease-locked);
+}
+
+.nav-link-light:hover {
+  opacity: 0.5;
+}
+
+.nav-link-dark:hover {
+  opacity: 1;
+}
+
+.nav-link-active {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.text-link-locked {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: rgb(22 21 20 / 0.35);
+  transition: text-decoration-color 150ms var(--ease-locked);
+}
+
+.text-link-locked:hover {
+  text-decoration-color: rgb(22 21 20 / 1);
+}
+
+/* Section 7.4: Form fields — only bottom border, no radius */
+.field-locked {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgb(22 21 20 / 0.3);
+  border-radius: 0;
+  padding: 8px 0;
+  font-size: 16px;
+  font-weight: 300;
+  color: #161514;
+  outline: none;
+  transition: border-color 150ms var(--ease-locked);
+}
+
+.field-locked::placeholder {
+  /* Raised from 45% to 58% for WCAG AA contrast on warm paper sheet */
+  color: rgb(22 21 20 / 0.58);
+}
+
+.field-locked:focus {
+  border-bottom-color: #161514;
+}
+
+.field-locked-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 22px;
+  cursor: pointer;
+}
+
+/* Focus outlines (Section 7.2 & 7.3) */
+.focus-pill:focus-visible {
+  outline: 2px solid rgb(22 21 20 / 0.45);
+  outline-offset: 3px;
+}
+
+.focus-pill-dark:focus-visible {
+  outline: 2px solid rgb(255 255 255 / 0.45);
+  outline-offset: 3px;
+}
+
+.focus-link:focus-visible {
+  outline: 1px solid rgb(22 21 20 / 0.4);
+  outline-offset: 3px;
+}
+
+.focus-link-dark:focus-visible {
+  outline: 1px solid rgb(255 255 255 / 0.45);
+  outline-offset: 3px;
+}
+
+/* Section 8.4: Closing pill ring reveal sweep from top clockwise */
+.ending-ring-reveal {
+  clip-path: inset(0 0 0 0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ending-pill-hidden .ending-ring-reveal {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.92);
+  }
+  .ending-pill-visible .ending-ring-reveal {
+    animation: ending-ring-sweep 680ms var(--ease-locked) forwards;
+  }
+  .ending-pill-hidden .ending-label-reveal {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  .ending-pill-visible .ending-label-reveal {
+    animation: ending-label-slide 460ms var(--ease-locked) 220ms forwards;
+  }
+}
+
+@keyframes ending-ring-sweep {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes ending-label-slide {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sun: 0 !important;
+  }
+  .ring-a,
+  .ring-b {
+    animation: none !important;
+  }
+  .ending-ring-reveal,
+  .ending-label-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
